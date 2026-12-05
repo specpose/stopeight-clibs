@@ -3,7 +3,6 @@
 
 #include "stopeight-clibs/grapher.h"
 #include "stopeight-clibs/algo.h"
-#include "stopeight-clibs/error.hpp"
 
 namespace speczilla {
 
@@ -12,9 +11,9 @@ namespace speczilla {
                 , _unitaryLength(1.0), _relative(false), _average(0.0), _angleScale(1.0)
 	{
 		if (buf->size() % 2 != 0)
-			throw SFA::util::runtime_error("Number of samples has to be even",__FILE__,__func__);
+			throw std::runtime_error("Number of samples has to be even");
 		if (buf->size() < 4)
-			throw SFA::util::runtime_error("Graph needs at least 4 samples", __FILE__, __func__);
+			throw std::runtime_error("Graph needs at least 4 samples");
 	}
 	template VectorGraph<float>::VectorGraph(std::vector<float>*);
 	template VectorGraph<double>::VectorGraph(std::vector<double>*);

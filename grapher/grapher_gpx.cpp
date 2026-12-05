@@ -4,7 +4,7 @@
 #include <iterator>
 #include "stopeight-clibs/grapher_gpx.h"
 #include "stopeight-clibs/algo_gpx.h"
-#include "stopeight-clibs/error.hpp"
+#include <stdexcept>
 
 namespace speczilla {
 
@@ -13,9 +13,9 @@ namespace speczilla {
                 , _unitaryLength(1.0), _relative(false), _average(0.0), _angleScale(1.0)
 	{
 		if (buf->size() % 2 != 0)
-			throw SFA::util::runtime_error("Number of samples has to be even",__FILE__,__func__);
+			throw std::runtime_error("Number of samples has to be even");
 		if (buf->size() < 4)
-			throw SFA::util::runtime_error("Graph needs at least 4 samples", __FILE__, __func__);
+			throw std::runtime_error("Graph needs at least 4 samples");
 	}
 	template VectorGraph2<float>::VectorGraph2(std::vector<float>*);
 	template VectorGraph2<double>::VectorGraph2(std::vector<double>*);

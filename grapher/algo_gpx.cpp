@@ -16,7 +16,7 @@
 
 #include <vector>
 #include <math.h>
-#include "stopeight-clibs/error.hpp"
+#include <stdexcept>
 
 namespace grapher {
 
@@ -61,7 +61,7 @@ namespace grapher {
             if (index < std::distance(begin,end))
                 (begin + index)->set_category(sp::FixpointType::FIXPOINT);
             else
-                throw SFA::util::runtime_error("A fixpoint beyond the number of vectors in the VectorGraph has been found", __FILE__, __func__);
+                throw std::runtime_error("A fixpoint beyond the number of vectors in the VectorGraph has been found");
         }
     }
     template void _fixpoints::operator()(std::vector<sp::timecode<double>>::iterator begin, std::vector<sp::timecode<double>>::iterator end);
@@ -105,12 +105,12 @@ namespace grapher {
             return (tct_point.category() == sp::FixpointType::FIXPOINT) ? true : false;
         };
         /*if (std::distance(begin, end) < _samplesPerVector)
-            throw SFA::util::runtime_error("The requested samplesPerVector size is bigger than the number of input samples", __FILE__, __func__);
+            throw std::runtime_error("The requested samplesPerVector size is bigger than the number of input samples");
         auto number_of_fixpoints = std::count_if(begin, end, __fixpoint_tester);
         if (number_of_fixpoints == 0)
-            throw SFA::util::runtime_error("This function needs more than zero Fixpoints", __FILE__, __func__);
+            throw std::runtime_error("This function needs more than zero Fixpoints", __FILE__, __func__);
         else if (number_of_fixpoints > 1)
-            throw SFA::util::runtime_error("This function can not work with more than one Fixpoint", __FILE__, __func__);*/
+            throw std::runtime_error("This function can not work with more than one Fixpoint", __FILE__, __func__);*/
         auto index_it = std::find_if(begin, end, __fixpoint_tester);
         InputIterator new_end = end;
         InputIterator new_beginning = begin;
@@ -130,11 +130,11 @@ namespace grapher {
             }
         }
         else if (std::distance(begin, end) < 3 * _samplesPerVector) {
-            throw SFA::util::runtime_error("The requested samplesPerVector and/or Fixpoint would result in a VectorGraph smaller than 3", __FILE__, __func__);
+            throw std::runtime_error("The requested samplesPerVector and/or Fixpoint would result in a VectorGraph smaller than 3");
         }
         //if (int(std::distance(new_beginning, new_end) / _samplesPerVector) % 2 == 0)//floor
             //new_end = new_end - _samplesPerVector;//HACK
-            //throw SFA::util::runtime_error("The requested samplesPerVector and/or Fixpoint would result in a VectorGraph with an even number of vectors", __FILE__, __func__);
+            //throw std::runtime_error("The requested samplesPerVector and/or Fixpoint would result in a VectorGraph with an even number of vectors", __FILE__, __func__);
         //The middle ones get promoted
         //for each _samplesPerVectors from the front:
         struct Promoter { std::array<InputIterator, 2> bounds{}; bool isFixpoint = false; };

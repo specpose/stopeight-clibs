@@ -2,7 +2,7 @@
 // GNU Lesser General Public License, version 2.1
 
 #include <vector>
-#include <stackable-functor-allocation/sfa.hpp>
+//#include <stackable-functor-allocation/sfa.hpp>
 #include <stopeight-clibs/shared_types.h>
 
 namespace speczilla {
