@@ -6,18 +6,17 @@
 #include <vector>
 #include <iterator>
 
-template<typename T, size_t Size = 2,
+template<typename T,
 	typename tf= typename std::enable_if_t<std::is_arithmetic<T>::value>
-	> class Vector {
+	> class Vector2D {
 public:
-	using element = typename std::array<T, Size>;
-	typedef typename element::value_type value_type;
-	typedef typename element::reference reference;
+	using value_type = T;
+	static const std::size_t Size = 2;
 
-	Vector(std::initializer_list<T> list);
-	Vector<T, Size,tf>& __init(std::initializer_list<T> list);//REMOVE: not a pod
+	Vector2D(const T a = 0, const T b = 0);
 
-	std::array<T, Size> coords;
+	T x = 0;
+	T y = 0;
 };
 
 //template<typename Container, typename tf = typename std::enable_if_t<std::is_pod<typename Container::value_type>::value>> class Vectors;//forward declaration! same as in real declaration below
@@ -102,7 +101,7 @@ public:
 	Vectors& operator=(Container&& other);
 
 	using PodClass = typename Container::value_type;
-	using T = typename PodClass::value_type;
+	//using T = typename PodClass::value_type;
 
 	void apply(Stack<Container>& stack);
 

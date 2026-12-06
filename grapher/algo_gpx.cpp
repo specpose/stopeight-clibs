@@ -11,6 +11,7 @@
 //double define
 //#include <experimental/execution_policy>
 
+#include <array>
 #include <algorithm>
 #include <iterator>
 
@@ -197,7 +198,7 @@ namespace grapher {
         public:
             my_add() : cache(tc{}) {
                 cache.set_x(0); cache.set_y(0);
-            };//cache.__init({0,0}); };
+            };
             tc operator()(tc e) {
                 auto newvalue = e;//type preserved
                 newvalue += cache;//type preserved
@@ -240,7 +241,6 @@ namespace grapher {
 
 
 		auto tc = sp::timecode<T>{};
-		//tc.__init({T(_vectorLength),T(0)});
         tc.set_x(_vectorLength);//HACKED?
         tc.set_y(0);
         auto vectors = std::vector<sp::timecode<T>>(rotations.size());

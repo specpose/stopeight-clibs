@@ -4,10 +4,6 @@
 #ifndef SHARED_TYPES_H
 #define SHARED_TYPES_H
 
-#include <vector>
-#include <array>
-#include <tuple>
-#include <cassert>
 #include <algorithm>
 
 namespace sp {
@@ -39,42 +35,30 @@ namespace sp {
 			ZIGZAG
 		};
 	}
-	//const sp::tctype turns[3] = { tctype::SWING,tctype::CREST,tctype::SPIRAL };
 	//ENABLE_IF does work for classes (not in MSVC doc)
-	template<class T, size_t Size = 2,
+	template<class T,
 		typename = typename std::enable_if_t<std::is_arithmetic<T>::value
 		>
 	> struct timecode {//inheritance AND data members present, or tuple: not pod
-		using element = typename std::array<T, Size>;
-		timecode() {
-			std::fill(std::begin(coords), std::end(coords), T(0));
-			type = sp::FixpointType::EMPTY;
-			tct_type = sp::tctype::EMPTY;
-			cov_type = sp::covertype::EMPTY;
-		}//not a pod
-		timecode(std::initializer_list<T> list) {//= delete;//not a pod
-			std::copy(std::begin(list), std::end(list), std::begin(coords));
-			std::fill(std::begin(coords) + list.size(), std::end(coords), T(0));
+		using value_type = T;
+		static const std::size_t Size = 2;
+		timecode(const T a = 0, const T b = 0) {
+			x = a;
+			y = b;
 			type = sp::FixpointType::EMPTY;
 			tct_type = sp::tctype::EMPTY;
 			cov_type = sp::covertype::EMPTY;
 		}
-		typedef typename element::value_type value_type;
-		typedef typename element::reference reference;
-		/*timecode<T,Size>& operator=(std::initializer_list<T>& other) {
-			static_assert(other.size() == std::tuple_size<element>::value);
-			auto e = element{other};
-			this->coords = e;
-			this->clear_types();
-			return *this;
-        }*/
-		//timecode<T, Size>& operator+=(const timecode<T, Size>& other) {
-		const timecode<T, Size> operator+=(const timecode<T, Size> other) {
-			std::transform(std::begin(this->coords), std::end(this->coords), std::begin(other.coords), std::begin(this->coords), std::plus<T>{});
+		const timecode<T> operator+=(const timecode<T> other) {
+			x += other.x;
+			y += other.y;
+			//type = sp::FixpointType::EMPTY;//Bug?
+			//tct_type = sp::tctype::EMPTY;
+			//cov_type = sp::covertype::EMPTY;
 			return *this;
 		}
-		bool operator==(const timecode<T,Size>& other) {
-			return std::equal(std::begin(this->coords), std::end(this->coords),std::begin(other.coords)) ;
+		bool operator==(const timecode<T>& other) {
+			return (x == other.x && y == other.y);
 		}
 		auto category() {
 			return type;
@@ -83,25 +67,17 @@ namespace sp {
 			this->type = type;
 		}
 
-		//todo get/set element-wise with templated size
-		value_type get_x() { return coords[0]; };
-		value_type get_y() { return coords[1]; };
-		void set_x(value_type other) { coords[0] = other; };
-		void set_y(value_type other) { coords[1] = other; };
+		T get_x() { return x; };
+		T get_y() { return y; };
+		void set_x(T other) { x = other; };
+		void set_y(T other) { y = other; };
 
-		element coords{0,0};//1
-		unsigned int type = sp::FixpointType::EMPTY;//2
-		unsigned int tct_type = sp::tctype::EMPTY;//3
-		unsigned int cov_type = sp::covertype::EMPTY;//4
+		T x;//1
+		T y;//2
+		unsigned int type;//3
+		unsigned int tct_type;//4
+		unsigned int cov_type;//5
 	};
-	//todo unify with inclass operator
-	/*template<typename T>bool operator==(const sp::timecode<T> a, const sp::timecode<T> b) {
-		return std::equal(std::begin(a.coords), std::end(a.coords), std::begin(b.coords));*/
-	template<typename T>sp::timecode<T> operator+(const sp::timecode<T> a, const sp::timecode<T> b) {
-		sp::timecode<T> c{};
-		std::transform(std::begin(a.coords), std::end(a.coords), std::begin(b.coords), std::begin(c.coords), std::plus<T>{});
-		return c;
-	}
 	
 	template<typename T> using input_iterator = typename std::enable_if_t < std::is_base_of<std::input_iterator_tag, typename std::iterator_traits<T>::iterator_category>::value>; //&& std::is_arithmetic<typename std::iterator_traits<T>::value_type::value_type>::value>;
 	template<typename T> using random_access = typename std::enable_if_t<std::is_base_of<std::random_access_iterator_tag, typename std::iterator_traits<T>::iterator_category>::value>; //&& std::is_arithmetic<typename std::iterator_traits<T>::value_type::value_type>::value>;
