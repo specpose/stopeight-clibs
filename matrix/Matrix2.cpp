@@ -256,14 +256,14 @@ Matrix2d<T> Matrix2d<T>::translate(const T& x, const T& y)
 template<typename T>
 double Matrix2d<T>::_radToDeg(double rad)
 {
-    return rad * (180.0 / M_PI);
+    return rad / (M_PI / 180);
 }
 template double Matrix2d<float>::_radToDeg(double);
 
 template<typename T>
 double Matrix2d<T>::_degToRad(double deg)
 {
-    return deg / (180.0 / M_PI);
+    return deg * (M_PI / 180);
 }
 
 template<typename T>
