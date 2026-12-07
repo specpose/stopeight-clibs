@@ -134,10 +134,10 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="..\Matrix.cpp" />
+    <ClCompile Include="..\Matrix2.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\..\include\stopeight-clibs\Matrix.h" />
+    <ClInclude Include="..\stopeight-clibs-matrix\Matrix2.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
