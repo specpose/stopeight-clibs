@@ -7,13 +7,13 @@
 #include <algorithm>
 
 namespace sp {
-	namespace FixpointType  {
+	struct FixpointType  {
 		enum {
 			EMPTY,
 			FIXPOINT
 		};
-	}
-	namespace tctype {
+	};
+	struct tctype {
 		enum {
 			EMPTY,
 			SWING,
@@ -26,15 +26,15 @@ namespace sp {
 			//Corner??
 			STRAIGHT
 		};
-	}
-	namespace covertype {
+	};
+	struct covertype {
 		enum {
 			EMPTY,
 			SWELL,
 			SPIRAL,
 			ZIGZAG
 		};
-	}
+	};
 	//ENABLE_IF does work for classes (not in MSVC doc)
 	template<class T,
 		typename = typename std::enable_if_t<std::is_arithmetic<T>::value
