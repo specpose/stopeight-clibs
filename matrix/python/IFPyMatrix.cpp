@@ -42,11 +42,10 @@ PYBIND11_MODULE(matrix, m){
 		.value("SWELL",sp::cover::Type::SWELL)
 		.value("SPIRAL",sp::cover::Type::SPIRAL)
 		.value("ZIGZAG",sp::cover::Type::ZIGZAG);
-    PYBIND11_NUMPY_DTYPE(sp::timecode<double>, coords, type, tct_type, cov_type);
+    PYBIND11_NUMPY_DTYPE(sp::timecode<double>, x, y, type, tct_type, cov_type);
 	class_<sp::timecode<double>> time_code(m,"TimeCode");
-	time_code.def(init([](double x, double y){
-		sp::timecode<double> tc{};
-		return tc.__init({x,y});
+	time_code.def(init([](double x = 0, double y = 0){
+		return new sp::timecode<double>(x, y);
 	}))
 	.def_readwrite("type", &sp::timecode<double>::type)
 	.def_readwrite("tct_type", &sp::timecode<double>::tct_type)
@@ -105,11 +104,11 @@ PYBIND11_MODULE(matrix, m){
 		std::cout<<info.ptr;
 	});
 
-	class_<Stack<std::vector<sp::timecode<double>>>>(m,"Stack")
+	class_<Stack2d<std::vector<sp::timecode<double>>>>(m,"Stack")
 	.def(init<>())
-	.def("identity",&Stack<std::vector<sp::timecode<double>>>::identity)
-	.def("scale",&Stack<std::vector<sp::timecode<double>>>::scale)
-	.def("rotate",&Stack<std::vector<sp::timecode<double>>>::rotate)
-	.def("translate",&Stack<std::vector<sp::timecode<double>>>::translate)
+	.def("identity",&Stack2d<std::vector<sp::timecode<double>>>::identity)
+	.def("scale",&Stack2d<std::vector<sp::timecode<double>>>::scale)
+	.def("rotate",&Stack2d<std::vector<sp::timecode<double>>>::rotate)
+	.def("translate",&Stack2d<std::vector<sp::timecode<double>>>::translate)
 	;
 }
