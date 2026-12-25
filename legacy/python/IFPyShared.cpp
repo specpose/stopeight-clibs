@@ -10,7 +10,7 @@ template<typename F> ListCopyableWrapper<F>::ListCopyableWrapper(py::array_t<sp:
     auto data = (mod.attr("Vectors")(other)).cast<Vectors<std::vector<sp::timecode<double>>>>();
     int counter = 0;
     std::transform(std::begin(data), std::end(data), std::back_inserter(*this), [&counter](sp::timecode<double> &it_in) {
-        auto point = typename F::value_type(qreal(it_in.coords[0]), qreal(it_in.coords[1]));
+        auto point = typename F::value_type(qreal(it_in.x), qreal(it_in.y));
         //if is_class
         point.position=counter++;
         return std::move(point);
@@ -40,7 +40,7 @@ ListSwitchableWrapper::ListSwitchableWrapper(py::array_t<sp::timecode<double>, p
         auto data = (mod.attr("Vectors")(other)).cast<Vectors<std::vector<sp::timecode<double>>>>();
         int counter = 0;
         std::transform(std::begin(data), std::end(data), std::back_inserter(*this), [&counter](sp::timecode<double> &it_in) {
-            auto point = dpoint(qreal(it_in.coords[0]), qreal(it_in.coords[1]));
+            auto point = dpoint(qreal(it_in.x), qreal(it_in.y));
             point.position = counter++;
             return std::move(point);
         });

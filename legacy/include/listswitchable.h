@@ -13,13 +13,13 @@ template<typename T> class ListSwitchable : public TurnCalculator<T>
 {
 public:
     //using TurnCalculator<T>::TurnCalculator;
-    ListSwitchable<T>() = default;
-    virtual ~ListSwitchable<T>()=default;
+    ListSwitchable() = default;
+    virtual ~ListSwitchable()=default;
     //for technical reasons, copy constructors are never generated from templates p.679
-    ListSwitchable<T>(const ListSwitchable<T>&) = default;
-    ListSwitchable<T>(ListSwitchable<T>&&) = default;
-    ListSwitchable<T>& operator=(const ListSwitchable<T>&) = default;
-    ListSwitchable<T>& operator=(ListSwitchable<T>&&) = default;
+    ListSwitchable(const ListSwitchable&) = default;
+    ListSwitchable(ListSwitchable&&) = default;
+    ListSwitchable& operator=(const ListSwitchable&) = default;
+    ListSwitchable& operator=(ListSwitchable&&) = default;
     /*
     //Virtual Contructors are not allowed
     //clang specialization error

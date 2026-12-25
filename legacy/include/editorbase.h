@@ -14,7 +14,7 @@
 //#include "myreal.h"
 
 template<typename T> struct ListStorage{
-    ListStorage<T>() : input(T()), output(T()){}
+    ListStorage() : input(T()), output(T()){}
 
     // input is always the raw data either from file or pen/mouse stroke
     T input;
@@ -26,7 +26,7 @@ template<typename T> struct ListStorage{
 template<typename T> class EditorBase : public EditorInterface<T>
 {
 public:
-    EditorBase<T>();
+    EditorBase();
     //~EditorBase();
 
     void resetLists();
