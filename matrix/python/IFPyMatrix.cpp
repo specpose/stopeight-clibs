@@ -23,25 +23,25 @@ using namespace pybind11;
 
 PYBIND11_MODULE(matrix, m){
 	m.attr("version") = VERSION;
-	enum_<sp::FixpointType>(m,"FixpointType",module_local(false))
-		.value("EMPTY",sp::FixpointType::EMPTY)
-		.value("FIXPOINT",sp::FixpointType::FIXPOINT);
-	enum_<sp::tctype>(m,"tctype",module_local(false))
-		.value("EMPTY",sp::tctype::EMPTY)
-		.value("SWING",sp::tctype::SWING)
-		.value("CREST",sp::tctype::CREST)
-		.value("DUNE",sp::tctype::DUNE)
-		.value("EDGE",sp::tctype::EDGE)
-		.value("LEGALSEGMENT",sp::tctype::LEGALSEGMENT)
-		.value("CLIFF",sp::tctype::CLIFF)
-		.value("SPIRAL",sp::tctype::SPIRAL)
+	enum_<sp::fixpoint::Type>(m,"FixpointType",module_local(false))
+		.value("EMPTY",sp::fixpoint::Type::EMPTY)
+		.value("FIXPOINT",sp::fixpoint::Type::FIXPOINT);
+	enum_<sp::tct::Type>(m,"tctype",module_local(false))
+		.value("EMPTY",sp::tct::Type::EMPTY)
+		.value("SWING",sp::tct::Type::SWING)
+		.value("CREST",sp::tct::Type::CREST)
+		.value("DUNE",sp::tct::Type::DUNE)
+		.value("EDGE",sp::tct::Type::EDGE)
+		.value("LEGALSEGMENT",sp::tct::Type::LEGALSEGMENT)
+		.value("CLIFF",sp::tct::Type::CLIFF)
+		.value("SPIRAL",sp::tct::Type::SPIRAL)
 		//Corner??
-		.value("STRAIGHT",sp::tctype::STRAIGHT);
-	enum_<sp::covertype>(m,"covertype",module_local(false))
-		.value("EMPTY",sp::covertype::EMPTY)
-		.value("SWELL",sp::covertype::SWELL)
-		.value("SPIRAL",sp::covertype::SPIRAL)
-		.value("ZIGZAG",sp::covertype::ZIGZAG);
+		.value("STRAIGHT",sp::tct::Type::STRAIGHT);
+	enum_<sp::cover::Type>(m,"covertype",module_local(false))
+		.value("EMPTY",sp::cover::Type::EMPTY)
+		.value("SWELL",sp::cover::Type::SWELL)
+		.value("SPIRAL",sp::cover::Type::SPIRAL)
+		.value("ZIGZAG",sp::cover::Type::ZIGZAG);
     PYBIND11_NUMPY_DTYPE(sp::timecode<double>, coords, type, tct_type, cov_type);
 	class_<sp::timecode<double>> time_code(m,"TimeCode");
 	time_code.def(init([](double x, double y){

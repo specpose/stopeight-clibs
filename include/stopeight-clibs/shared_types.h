@@ -7,54 +7,57 @@
 #include <algorithm>
 
 namespace sp {
-	struct FixpointType  {
-		enum {
-			EMPTY,
-			FIXPOINT
-		};
-	};
-	struct tctype {
-		enum {
-			EMPTY,
-			SWING,
-			CREST,
-			DUNE,
-			EDGE,
-			LEGALSEGMENT,
-			CLIFF,
-			SPIRAL,
-			//Corner??
-			STRAIGHT
-		};
-	};
-	struct covertype {
-		enum {
-			EMPTY,
-			SWELL,
-			SPIRAL,
-			ZIGZAG
-		};
-	};
+    struct fixpoint {
+	    enum Type {
+		    EMPTY = 0,
+		    FIXPOINT
+	    };
+    };
+    struct tct {
+	    enum Type {
+		    EMPTY = 0,
+		    SWING,
+		    CREST,
+		    DUNE,
+		    EDGE,
+		    LEGALSEGMENT,
+		    CLIFF,
+		    SPIRAL,
+		    //Corner??
+		    STRAIGHT
+	    };
+    };
+    struct cover {
+	    enum Type {
+		    EMPTY = 0,
+		    SWELL,
+		    SPIRAL,
+		    ZIGZAG
+	    };
+    };
 	//ENABLE_IF does work for classes (not in MSVC doc)
 	template<class T,
 		typename = typename std::enable_if_t<std::is_arithmetic<T>::value
 		>
-	> struct timecode {//inheritance AND data members present, or tuple: not pod
+	>struct timecode {//inheritance AND data members present, or tuple: not pod
+        typedef typename fixpoint::Type fixpointType;
+        typedef typename tct::Type tctType;
+        typedef typename cover::Type coverType;
 		using value_type = T;
 		static const std::size_t Size = 2;
 		timecode(const T a = 0, const T b = 0) {
 			x = a;
 			y = b;
-			type = sp::FixpointType::EMPTY;
-			tct_type = sp::tctype::EMPTY;
-			cov_type = sp::covertype::EMPTY;
+			type = fixpointType::EMPTY;
+			tct_type = tctType::EMPTY;
+			cov_type = coverType::EMPTY;
 		}
 		const timecode<T> operator+=(const timecode<T> other) {
 			x += other.x;
 			y += other.y;
-			//type = sp::FixpointType::EMPTY;//Bug?
-			//tct_type = sp::tctype::EMPTY;
-			//cov_type = sp::covertype::EMPTY;
+			//type = fixpointType::EMPTY;//Bug?
+			//tct_type = tctType::EMPTY;
+			//cov_type = coverType::EMPTY;
 			return *this;
 		}
 		bool operator==(const timecode<T>& other) {

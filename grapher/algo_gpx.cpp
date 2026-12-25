@@ -60,7 +60,7 @@ namespace grapher {
         //make it a fixPoint
         for (const auto& index : _fixPoint_indices) {
             if (index < std::distance(begin,end))
-                (begin + index)->set_category(sp::FixpointType::FIXPOINT);
+                (begin + index)->set_category(sp::fixpoint::Type::FIXPOINT);
             else
                 throw std::runtime_error("A fixpoint beyond the number of vectors in the VectorGraph has been found");
         }
@@ -103,7 +103,7 @@ namespace grapher {
     template<typename output_t> template<typename InputIterator>std::vector<sp::timecode<output_t>> _sum_blocks2<output_t>::operator()(const InputIterator begin, const InputIterator end){//, OutputIterator begin2) {
         std::vector<sp::timecode<output_t>> output(0);
         auto __fixpoint_tester = [](sp::timecode<output_t>& tct_point) {//const
-            return (tct_point.category() == sp::FixpointType::FIXPOINT) ? true : false;
+            return (tct_point.category() == sp::fixpoint::Type::FIXPOINT) ? true : false;
         };
         /*if (std::distance(begin, end) < _samplesPerVector)
             throw std::runtime_error("The requested samplesPerVector size is bigger than the number of input samples");
@@ -170,14 +170,14 @@ namespace grapher {
                 return v2;
                     });
                 if (section.isFixpoint)
-                    blocksum.set_category(sp::FixpointType::FIXPOINT);
+                    blocksum.set_category(sp::fixpoint::Type::FIXPOINT);
                 return blocksum;
             }
             else {
                 sp::timecode<output_t> accumulator{};
                 accumulator = *std::get<0>(section.bounds);
                 if (section.isFixpoint)
-                    accumulator.set_category(sp::FixpointType::FIXPOINT);
+                    accumulator.set_category(sp::fixpoint::Type::FIXPOINT);
                 return accumulator;
             }
         });
