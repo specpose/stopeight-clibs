@@ -49,12 +49,12 @@ PYBIND11_MODULE(grapher, m){
 		);
 		})
 	//.def("create_vector_graph", [](std::vector<double>& vec, int samplesPerVector, double unitaryLength, bool relative , double average, double averageScale)->Vectors<std::vector<sp::timecode<double>>>{
-	//	auto op = speczilla::Buffer<double>(&vec,vec.size(),samplesPerVector,unitaryLength,relative,average,averageScale);
+	//	auto op = speczilla::VectorGraph<double>(&vec,vec.size(),samplesPerVector,unitaryLength,relative,average,averageScale);
 	//	return op();//is sp::result, not std::vector<timecode>
     //},arg("samplesPerVector")=1,arg("unitaryLength")=1.0,arg("relative")=false,arg("average")=0.0,arg("averageScale")=1.0)
 	;*/
 	m.def("create_vector_graph", [](std::vector<double>& vec, int samplesPerVector, double unitaryLength, bool relative , double average, double averageScale)->array_t<sp::timecode<double>,array::c_style>{
-		auto op = speczilla::Buffer<double>(&vec,vec.size(),samplesPerVector,unitaryLength,relative,average,averageScale);
+		auto op = speczilla::VectorGraph<double>(&vec,vec.size(),samplesPerVector,unitaryLength,relative,average,averageScale);
 		Vectors<std::vector<sp::timecode<double>>> result = Vectors<std::vector<sp::timecode<double>>>{std::move(op())};
 		return cast(result);//is sp::result, not std::vector<timecode>
 	},arg("vector"),arg("samplesPerVector")=1,arg("unitaryLength")=1.0,arg("relative")=false,arg("average")=0.0,arg("averageScale")=1.0);
