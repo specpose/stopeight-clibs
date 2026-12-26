@@ -6,8 +6,8 @@ project(stopeight-clibs-grapher)
 aux_source_directory(. SRC_LIST)
 set(${PROJECT_NAME}_sources
 #    containers.cpp
-    algo_gpx.cpp
-    grapher_gpx.cpp
+    algo.cpp
+    grapher.cpp
 #    mean.cpp
     main.cpp
 )

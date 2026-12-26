@@ -3,6 +3,7 @@
 
 #include "stopeight-clibs/grapher.h"
 #include "stopeight-clibs/algo.h"
+#include <stdexcept>
 
 namespace speczilla {
 

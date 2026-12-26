@@ -31,7 +31,9 @@ namespace grapher {
             T x = (cos(rot)*vec.get_x() - sin(rot)*vec.get_y());
             T y = (sin(rot)*vec.get_x() + cos(rot)*vec.get_y());
 			auto p = OutputElement{};
-			p.__init({x,y});
+			//p.__init({x,y});
+            p.set_x(x);
+            p.set_y(y);
             return p;
         });
     }
@@ -56,7 +58,7 @@ namespace grapher {
         });
         //make it a fixPoint
         for (auto index : _fixPoint_indices) {
-			(begin + index)->set_category(sp::FixpointType::FIXPOINT);
+			(begin + index)->set_category(sp::fixpoint::Type::FIXPOINT);
         }
         std::vector<std::pair<size_t, size_t>> slices = std::vector<std::pair<size_t, size_t>>{};
         class prev {
@@ -102,7 +104,9 @@ namespace grapher {
             //both can be nonempty; preserve type of last
             if (block.first != block.second) {
 				tc e {};
-				e.__init({0,0});
+				//e.__init({0,0});
+                e.set_x(0);
+                e.set_y(0);
                 return std::accumulate(block.first, block.second, e, [](tc v1, tc v2) {
                     v2 += v1;
                     return v2;
@@ -126,7 +130,9 @@ namespace grapher {
 		using tc = typename std::iterator_traits<OutputIterator>::value_type;
         class my_add {
         public:
-			my_add() : cache({}) { cache.__init({0,0}); };
+			my_add() : cache(tc{}) {
+                cache.set_x(0); cache.set_y(0);
+            };
             tc operator()(tc e) {
                 auto newvalue = e;//type preserved
                 newvalue += cache;//type preserved
@@ -170,7 +176,8 @@ namespace grapher {
 
 
 		auto tc = sp::timecode<T>{};
-		tc.__init({T(_vectorLength),T(0)});
+        tc.set_x(_vectorLength);//HACKED?
+        tc.set_y(0);
         auto vectors = std::vector<sp::timecode<T>>(rotations.size());
 		std::fill(std::begin(vectors), std::end(vectors), tc);//sp::make_timecode<T>(T(_vectorLength), 0));//sp::timecode<T>{T(_vectorLength), 0});
         __apply_rotation_matrix(std::begin(rotations), std::end(rotations), std::begin(vectors));
