@@ -47,6 +47,8 @@ PYBIND11_MODULE(matrix, m){
 	time_code.def(init([](double x = 0, double y = 0){
 		return new sp::timecode<double>(x, y);
 	}))
+	.def_readwrite("x", &sp::timecode<double>::x)
+	.def_readwrite("y", &sp::timecode<double>::y)
 	.def_readwrite("type", &sp::timecode<double>::type)
 	.def_readwrite("tct_type", &sp::timecode<double>::tct_type)
 	.def_readwrite("cov_type", &sp::timecode<double>::cov_type);
