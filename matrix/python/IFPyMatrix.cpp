@@ -11,6 +11,7 @@
 
 #include <pybind11/pybind11.h>
 
+#include <pybind11/native_enum.h>
 //For TimeCode, Vectors
 #include <pybind11/numpy.h>
 //For Stack
@@ -23,10 +24,12 @@ using namespace pybind11;
 
 PYBIND11_MODULE(matrix, m){
 	m.attr("version") = VERSION;
-	enum_<sp::fixpoint::Type>(m,"FixpointType",module_local(false))
+    /*native_enum<sp::fixpoint::Type>(m,"FixpointType","enum.Enum")
 		.value("EMPTY",sp::fixpoint::Type::EMPTY)
-		.value("FIXPOINT",sp::fixpoint::Type::FIXPOINT);
-	enum_<sp::tct::Type>(m,"tctype",module_local(false))
+		.value("FIXPOINT",sp::fixpoint::Type::FIXPOINT)
+        .export_values()
+        .finalize();
+	native_enum<sp::tct::Type>(m,"TCTType","enum.Enum")
 		.value("EMPTY",sp::tct::Type::EMPTY)
 		.value("SWING",sp::tct::Type::SWING)
 		.value("CREST",sp::tct::Type::CREST)
@@ -36,22 +39,27 @@ PYBIND11_MODULE(matrix, m){
 		.value("CLIFF",sp::tct::Type::CLIFF)
 		.value("SPIRAL",sp::tct::Type::SPIRAL)
 		//Corner??
-		.value("STRAIGHT",sp::tct::Type::STRAIGHT);
-	enum_<sp::cover::Type>(m,"covertype",module_local(false))
+		.value("STRAIGHT",sp::tct::Type::STRAIGHT)
+        .export_values()
+        .finalize();
+	native_enum<sp::cover::Type>(m,"CoverType","enum.Enum")
 		.value("EMPTY",sp::cover::Type::EMPTY)
 		.value("SWELL",sp::cover::Type::SWELL)
 		.value("SPIRAL",sp::cover::Type::SPIRAL)
-		.value("ZIGZAG",sp::cover::Type::ZIGZAG);
-    PYBIND11_NUMPY_DTYPE(sp::timecode<double>, x, y, type, tct_type, cov_type);
-	class_<sp::timecode<double>> time_code(m,"TimeCode");
+		.value("ZIGZAG",sp::cover::Type::ZIGZAG)
+        .export_values()
+        .finalize();*/
+	/*class_<sp::timecode<double>> time_code(m,"TimeCode");
 	time_code.def(init([](double x = 0, double y = 0){
-		return new sp::timecode<double>(x, y);
+		return sp::timecode<double>(x, y);
 	}))
 	.def_readwrite("x", &sp::timecode<double>::x)
 	.def_readwrite("y", &sp::timecode<double>::y)
 	.def_readwrite("type", &sp::timecode<double>::type)
 	.def_readwrite("tct_type", &sp::timecode<double>::tct_type)
-	.def_readwrite("cov_type", &sp::timecode<double>::cov_type);
+	.def_readwrite("cov_type", &sp::timecode<double>::cov_type);*/
+    PYBIND11_NUMPY_DTYPE(sp::timecode<double>, x, y, type, tct_type, cov_type);
+    m.attr("TimeCode_dtype") = dtype::of<sp::timecode<double>>();
 	
 //// enables append, insert, etc. but overwrites init constructors below
 //// not possible because it's numpy
