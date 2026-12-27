@@ -6,28 +6,24 @@ template ListCopyableWrapper<TurnAnalyzer<dpoint>>::ListCopyableWrapper(const Tu
 
 template<typename F> ListCopyableWrapper<F>::ListCopyableWrapper(py::array_t<sp::timecode<double>, py::array::c_style> other) : F()
 {
-    auto mod = py::module::import("stopeight.matrix");
-    auto data = (mod.attr("Vectors")(other)).cast<Vectors<std::vector<sp::timecode<double>>>>();
-    int counter = 0;
-    std::transform(std::begin(data), std::end(data), std::back_inserter(*this), [&counter](sp::timecode<double> &it_in) {
-        auto point = typename F::value_type(qreal(it_in.x), qreal(it_in.y));
-        //if is_class
-        point.position=counter++;
-        return std::move(point);
-    });
+    auto r = other.unchecked<1>();
+    for (py::ssize_t i = 0; i < r.shape(0); i++) {
+        auto point = dpoint(qreal(r.data(i)->x), qreal(r.data(i)->y));
+        point.position = i;
+        this->push_back(point);
+    }
 }
 template ListCopyableWrapper<ListCopyable<dpoint>>::ListCopyableWrapper(py::array_t<sp::timecode<double>, py::array::c_style> other);
 template ListCopyableWrapper<TurnAnalyzer<dpoint>>::ListCopyableWrapper(py::array_t<sp::timecode<double>, py::array::c_style> other);
 
 template<typename F> py::array_t<sp::timecode<double>, py::array::c_style> ListCopyableWrapper<F>::toPyArray(){
-    auto result = Vectors<std::vector<sp::timecode<double>>>(this->size());
-    std::transform(std::begin(*this),std::end(*this),std::begin(result),[](dpoint& point){
-        auto tc = sp::timecode<double>();
-        tc.set_x(double(point.x()));
-        tc.set_y(double(point.y()));
-        return tc;
-    });
-    return py::cast(result);
+    auto arr = py::array_t<sp::timecode<double>, py::array::c_style>(this->size());
+    auto r = arr.mutable_unchecked<1>();
+    for (py::ssize_t i = 0; i < r.shape(0); i++) {
+        const sp::timecode<double> tc{this->at(i).x(),this->at(i).y()};
+        r(i) = tc;
+    }
+    return arr;
 }
 template py::array_t<sp::timecode<double>, py::array::c_style> ListCopyableWrapper<TurnAnalyzer<dpoint>>::toPyArray();
 template py::array_t<sp::timecode<double>, py::array::c_style> ListCopyableWrapper<ListCopyable<dpoint>>::toPyArray();
@@ -35,24 +31,21 @@ template py::array_t<sp::timecode<double>, py::array::c_style> ListCopyableWrapp
 ListSwitchableWrapper::ListSwitchableWrapper(ListSwitchable<dpoint>&& other) : ListSwitchable<dpoint>{std::move(other)}{};
 
 ListSwitchableWrapper::ListSwitchableWrapper(py::array_t<sp::timecode<double>, py::array::c_style> other) : ListSwitchable<dpoint>()
-    {
-        auto mod = py::module::import("stopeight.matrix");
-        auto data = (mod.attr("Vectors")(other)).cast<Vectors<std::vector<sp::timecode<double>>>>();
-        int counter = 0;
-        std::transform(std::begin(data), std::end(data), std::back_inserter(*this), [&counter](sp::timecode<double> &it_in) {
-            auto point = dpoint(qreal(it_in.x), qreal(it_in.y));
-            point.position = counter++;
-            return std::move(point);
-        });
+{
+    auto r = other.unchecked<1>();
+    for (py::ssize_t i = 0; i < r.shape(0); i++) {
+        auto point = dpoint(qreal(r.data(i)->x), qreal(r.data(i)->y));
+        point.position = i;
+        this->push_back(point);
     }
+}
 
 py::array_t<sp::timecode<double>, py::array::c_style> ListSwitchableWrapper::toPyArray(){
-    auto result = Vectors<std::vector<sp::timecode<double>>>(this->size());
-    std::transform(std::begin(*this),std::end(*this),std::begin(result),[](dpoint& point){
-        auto tc = sp::timecode<double>();
-        tc.set_x(double(point.x()));
-        tc.set_y(double(point.y()));
-        return tc;
-    });
-    return py::cast(result);
+    auto arr = py::array_t<sp::timecode<double>, py::array::c_style>(this->size());
+    auto r = arr.mutable_unchecked<1>();
+    for (py::ssize_t i = 0; i < r.shape(0); i++) {
+        const sp::timecode<double> tc{this->at(i).x(),this->at(i).y()};
+        r(i) = tc;
+    }
+    return arr;
 }

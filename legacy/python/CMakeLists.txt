@@ -26,7 +26,6 @@ project(finders)
 find_package(Qt5 COMPONENTS Core Gui REQUIRED)
 
 find_library(stopeight-clibs-legacy_FOUND stopeight-clibs-legacy REQUIRED)
-find_library(stopeight-clibs-matrix_FOUND stopeight-clibs-matrix REQUIRED)
 find_path(stopeight-clibs_FOUND stopeight-clibs REQUIRED)
 
 find_package(Python COMPONENTS Development Interpreter REQUIRED)
@@ -38,7 +37,6 @@ pybind11_add_module(${PROJECT_NAME}
 )
 target_link_libraries(${PROJECT_NAME}
     PRIVATE stopeight-clibs-legacy
-    PRIVATE stopeight-clibs-matrix
     PRIVATE Qt5::Core
     PRIVATE Qt5::Gui
 )
@@ -54,7 +52,6 @@ project(getters)
 find_package(Qt5 COMPONENTS Core REQUIRED)
 
 find_library(stopeight-clibs-legacy_FOUND stopeight-clibs-legacy REQUIRED)
-find_library(stopeight-clibs-matrix_FOUND stopeight-clibs-matrix REQUIRED)
 find_path(stopeight-clibs_FOUND stopeight-clibs REQUIRED)
 
 find_package(Python COMPONENTS Development Interpreter REQUIRED)
@@ -66,7 +63,6 @@ pybind11_add_module(${PROJECT_NAME}
 )
 target_link_libraries(${PROJECT_NAME}
     PRIVATE stopeight-clibs-legacy
-    PRIVATE stopeight-clibs-matrix
     PRIVATE Qt5::Core
 )
 target_include_directories(${PROJECT_NAME}
