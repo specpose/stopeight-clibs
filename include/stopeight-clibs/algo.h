@@ -8,64 +8,70 @@
 
 namespace grapher {
 
-	template<typename T> using it_pair = std::pair< typename std::vector<sp::timecode<T>>::iterator, typename std::vector<sp::timecode<T>>::iterator >;
+template <typename T>
+using it_pair = std::pair<typename std::vector<sp::timecode<T>>::iterator, typename std::vector<sp::timecode<T>>::iterator>;
 
-	template<class InputIterator, class OutputIterator,
-		typename = typename std::enable_if_t<std::is_base_of<std::random_access_iterator_tag, typename std::iterator_traits<InputIterator>::iterator_category>::value && std::is_arithmetic<typename std::iterator_traits<InputIterator>::value_type>::value>
-	> void __apply_rotation_matrix(InputIterator begin, InputIterator end, OutputIterator begin2);
+template <class InputIterator, class OutputIterator,
+    typename = typename std::enable_if_t<std::is_base_of<std::random_access_iterator_tag, typename std::iterator_traits<InputIterator>::iterator_category>::value && std::is_arithmetic<typename std::iterator_traits<InputIterator>::value_type>::value>>
+void __apply_rotation_matrix(InputIterator begin, InputIterator end, OutputIterator begin2);
 
-	class _fixpoints {
-	public:
-		_fixpoints(std::vector<size_t>& points);
-		~_fixpoints();
-		template <class InputIterator, class OutputIterator,
-		typename = typename sp::random_access<InputIterator>
-		>void operator()(InputIterator begin, InputIterator end, OutputIterator begin2);
-	private:
-		std::vector<size_t>& _fixPoint_indices;
-	};
+class _fixpoints {
+public:
+    _fixpoints(std::vector<size_t>& points);
+    ~_fixpoints();
+    template <class InputIterator, class OutputIterator,
+        typename = typename sp::random_access<InputIterator>>
+    void operator()(InputIterator begin, InputIterator end, OutputIterator begin2);
 
-	template <class InputIterator, class OutputIterator>void _sum_blocks(InputIterator begin, InputIterator end, OutputIterator begin2);//freedom vector or deque//type in or out?
+private:
+    std::vector<size_t>& _fixPoint_indices;
+};
 
-	template <class InputIterator, class OutputIterator,
-		typename = typename sp::input_iterator<InputIterator>
-	>void _append(InputIterator begin, InputIterator end, OutputIterator begin2);
+template <class InputIterator, class OutputIterator>
+void _sum_blocks(InputIterator begin, InputIterator end, OutputIterator begin2); // freedom vector or deque//type in or out?
 
-	template<class T> class __differences_To_VG {
-	public:
-		__differences_To_VG(size_t samplesPerVector, double vectorLength, std::vector<size_t> fixPoints_indices = std::vector<size_t>(1, 0));
-		~__differences_To_VG();
+template <class InputIterator, class OutputIterator,
+    typename = typename sp::input_iterator<InputIterator>>
+void _append(InputIterator begin, InputIterator end, OutputIterator begin2);
 
-		//TEMPLATE: one function for multiple types
-        template <class UnaryFunction,
-			typename = typename std::enable_if_t<std::is_base_of<sp::sharing_functor<double, double>, UnaryFunction>::value>//std::enable_if_t<std::is_base_of<sp::readonly_functor<double,double>,UnaryFunction>::value>
-		>
-			//mass allocation of different types, so no iterator-functor paradigm here
-			std::vector<sp::timecode<T>> operator()(std::vector<T>& differences, UnaryFunction& angleFunction);
+template <class T>
+class __differences_To_VG {
+public:
+    __differences_To_VG(size_t samplesPerVector, double vectorLength, std::vector<size_t> fixPoints_indices = std::vector<size_t>(1, 0));
+    ~__differences_To_VG();
 
-	private:
-		size_t _samplesPerVector;
-		double _vectorLength;
-		std::vector<size_t> _fixPoint_indices;
-	};
+    // TEMPLATE: one function for multiple types
+    template <class UnaryFunction,
+        typename = typename std::enable_if_t<std::is_base_of<sp::sharing_functor<double, double>, UnaryFunction>::value> // std::enable_if_t<std::is_base_of<sp::readonly_functor<double,double>,UnaryFunction>::value>
+        >
+    // mass allocation of different types, so no iterator-functor paradigm here
+    std::vector<sp::timecode<T>> operator()(std::vector<T>& differences, UnaryFunction& angleFunction);
 
-	//HACK These need to be samples_To_VG members, Generic out_to_in, in_to_out
-	int samples_To_VG_vectorSize(int inputSize, int samplesPerVector=1);
-	double samples_To_VG_vectorLength(int showSamples, double unitaryLength = 1);
+private:
+    size_t _samplesPerVector;
+    double _vectorLength;
+    std::vector<size_t> _fixPoint_indices;
+};
 
-	template<class T> class samples_To_VG {
-	public:
-		//experimental value from notation2.wav => sin(1.0f/300.0f)
-		samples_To_VG(size_t samplesPerVector, double vectorLength, std::vector<size_t> fixPoints_indices = std::vector<size_t>(1, 0));
-		~samples_To_VG();
+// HACK These need to be samples_To_VG members, Generic out_to_in, in_to_out
+int samples_To_VG_vectorSize(int inputSize, int samplesPerVector = 1);
+double samples_To_VG_vectorLength(int showSamples, double unitaryLength = 1);
 
-		//uses functions with allocations, so no iterator-functor paradigm either!
-		template <class UnaryFunction> std::vector<sp::timecode<T>> operator()(std::vector<T>& samples, UnaryFunction& angleFunction);
+template <class T>
+class samples_To_VG {
+public:
+    // experimental value from notation2.wav => sin(1.0f/300.0f)
+    samples_To_VG(size_t samplesPerVector, double vectorLength, std::vector<size_t> fixPoints_indices = std::vector<size_t>(1, 0));
+    ~samples_To_VG();
 
-	private:
-		size_t _samplesPerVector;
-		double _vectorLength;
-		std::vector<size_t> _fixPoint_indices;
-	};
+    // uses functions with allocations, so no iterator-functor paradigm either!
+    template <class UnaryFunction>
+    std::vector<sp::timecode<T>> operator()(std::vector<T>& samples, UnaryFunction& angleFunction);
+
+private:
+    size_t _samplesPerVector;
+    double _vectorLength;
+    std::vector<size_t> _fixPoint_indices;
+};
 }
 #endif

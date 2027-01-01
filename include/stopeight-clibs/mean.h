@@ -7,17 +7,16 @@
 
 namespace speczilla {
 
-	template<typename T>class Mean
-	{
-	public:
-		Mean<T>(std::vector<T>* s);
+template <typename T>
+class Mean {
+public:
+    Mean<T>(std::vector<T>* s);
 
-		~Mean<T>();
+    ~Mean<T>();
 
-		double operator()();
+    double operator()();
 
-
-	private:
-		std::vector<T>* buf;
-	};
+private:
+    std::vector<T>* buf;
+};
 }
