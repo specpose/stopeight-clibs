@@ -7,9 +7,9 @@ namespace py = pybind11;
 #include "corneranalyzer.h"
 #include <stopeight-clibs/shared_types.h>
 
-template<typename F> class ListCopyableWrapper : public F
-{
-  public:
+template <typename F>
+class ListCopyableWrapper : public F {
+public:
     using F::F;
     ListCopyableWrapper(py::array_t<sp::timecode<double>, py::array::c_style> other);
     ListCopyableWrapper(const F& other);
@@ -17,8 +17,8 @@ template<typename F> class ListCopyableWrapper : public F
     py::array_t<sp::timecode<double>, py::array::c_style> toPyArray();
 };
 
-class ListSwitchableWrapper : public ListSwitchable<dpoint>{
-  public:
+class ListSwitchableWrapper : public ListSwitchable<dpoint> {
+public:
     ListSwitchableWrapper(py::array_t<sp::timecode<double>, py::array::c_style> other);
     ListSwitchableWrapper(ListSwitchable<dpoint>&& other);
 

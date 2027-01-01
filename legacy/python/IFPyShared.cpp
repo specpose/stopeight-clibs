@@ -1,10 +1,14 @@
 #include <IFPyShared.h>
 
-template<typename F> ListCopyableWrapper<F>::ListCopyableWrapper(const F& other) : F(other){};
+template <typename F>
+ListCopyableWrapper<F>::ListCopyableWrapper(const F& other)
+    : F(other) { };
 template ListCopyableWrapper<ListCopyable<dpoint>>::ListCopyableWrapper(const ListCopyable<dpoint>& other);
-template ListCopyableWrapper<TurnAnalyzer<dpoint>>::ListCopyableWrapper(const TurnAnalyzer<dpoint>& other);//call to member
+template ListCopyableWrapper<TurnAnalyzer<dpoint>>::ListCopyableWrapper(const TurnAnalyzer<dpoint>& other); // call to member
 
-template<typename F> ListCopyableWrapper<F>::ListCopyableWrapper(py::array_t<sp::timecode<double>, py::array::c_style> other) : F()
+template <typename F>
+ListCopyableWrapper<F>::ListCopyableWrapper(py::array_t<sp::timecode<double>, py::array::c_style> other)
+    : F()
 {
     auto r = other.unchecked<1>();
     for (py::ssize_t i = 0; i < r.shape(0); i++) {
@@ -16,11 +20,13 @@ template<typename F> ListCopyableWrapper<F>::ListCopyableWrapper(py::array_t<sp:
 template ListCopyableWrapper<ListCopyable<dpoint>>::ListCopyableWrapper(py::array_t<sp::timecode<double>, py::array::c_style> other);
 template ListCopyableWrapper<TurnAnalyzer<dpoint>>::ListCopyableWrapper(py::array_t<sp::timecode<double>, py::array::c_style> other);
 
-template<typename F> py::array_t<sp::timecode<double>, py::array::c_style> ListCopyableWrapper<F>::toPyArray(){
+template <typename F>
+py::array_t<sp::timecode<double>, py::array::c_style> ListCopyableWrapper<F>::toPyArray()
+{
     auto arr = py::array_t<sp::timecode<double>, py::array::c_style>(this->size());
     auto r = arr.mutable_unchecked<1>();
     for (py::ssize_t i = 0; i < r.shape(0); i++) {
-        const sp::timecode<double> tc{this->at(i).x(),this->at(i).y()};
+        const sp::timecode<double> tc { this->at(i).x(), this->at(i).y() };
         r(i) = tc;
     }
     return arr;
@@ -28,9 +34,11 @@ template<typename F> py::array_t<sp::timecode<double>, py::array::c_style> ListC
 template py::array_t<sp::timecode<double>, py::array::c_style> ListCopyableWrapper<TurnAnalyzer<dpoint>>::toPyArray();
 template py::array_t<sp::timecode<double>, py::array::c_style> ListCopyableWrapper<ListCopyable<dpoint>>::toPyArray();
 
-ListSwitchableWrapper::ListSwitchableWrapper(ListSwitchable<dpoint>&& other) : ListSwitchable<dpoint>{std::move(other)}{};
+ListSwitchableWrapper::ListSwitchableWrapper(ListSwitchable<dpoint>&& other)
+    : ListSwitchable<dpoint> { std::move(other) } { };
 
-ListSwitchableWrapper::ListSwitchableWrapper(py::array_t<sp::timecode<double>, py::array::c_style> other) : ListSwitchable<dpoint>()
+ListSwitchableWrapper::ListSwitchableWrapper(py::array_t<sp::timecode<double>, py::array::c_style> other)
+    : ListSwitchable<dpoint>()
 {
     auto r = other.unchecked<1>();
     for (py::ssize_t i = 0; i < r.shape(0); i++) {
@@ -40,11 +48,12 @@ ListSwitchableWrapper::ListSwitchableWrapper(py::array_t<sp::timecode<double>, p
     }
 }
 
-py::array_t<sp::timecode<double>, py::array::c_style> ListSwitchableWrapper::toPyArray(){
+py::array_t<sp::timecode<double>, py::array::c_style> ListSwitchableWrapper::toPyArray()
+{
     auto arr = py::array_t<sp::timecode<double>, py::array::c_style>(this->size());
     auto r = arr.mutable_unchecked<1>();
     for (py::ssize_t i = 0; i < r.shape(0); i++) {
-        const sp::timecode<double> tc{this->at(i).x(),this->at(i).y()};
+        const sp::timecode<double> tc { this->at(i).x(), this->at(i).y() };
         r(i) = tc;
     }
     return arr;
