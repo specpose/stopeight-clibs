@@ -7,11 +7,11 @@ add_library(${PROJECT_NAME} SHARED)
 target_include_directories(${PROJECT_NAME} PRIVATE ${stopeight-clibs_INCLUDE_DIRS})
 target_sources(${PROJECT_NAME}
     PUBLIC
-      Matrix.cpp
+      Matrix2.cpp
     PUBLIC
       FILE_SET lib_headers
       TYPE HEADERS
       FILES
-        stopeight-clibs-matrix/Matrix.h
+        stopeight-clibs-matrix/Matrix2.h
 )
 install(TARGETS ${PROJECT_NAME} FILE_SET lib_headers)
