@@ -291,6 +291,7 @@ namespace matrix {
         this->clear();
     }
     template void Stack2d<float>::identity();
+    template void Stack2d<double>::identity();
 
     template <typename T>
     void Stack2d<T>::scale(const T& x, const T& y)
@@ -299,6 +300,7 @@ namespace matrix {
             this->push_back(Matrix2d<T>::scale(x, y));
     }
     template void Stack2d<float>::scale(const float&, const float&);
+    template void Stack2d<double>::scale(const double&, const double&);
 
     template <typename T>
     void Stack2d<T>::rotate(double deg)
@@ -307,6 +309,7 @@ namespace matrix {
             this->push_back(Matrix2d<T>::rotate(deg));
     }
     template void Stack2d<float>::rotate(double);
+    template void Stack2d<double>::rotate(double);
 
     template <typename T>
     void Stack2d<T>::translate(const T& x, const T& y)
@@ -315,6 +318,7 @@ namespace matrix {
             this->push_back(Matrix2d<T>::translate(x, y));
     }
     template void Stack2d<float>::translate(const float&, const float&);
+    template void Stack2d<double>::translate(const double&, const double&);
 
 }
 }
