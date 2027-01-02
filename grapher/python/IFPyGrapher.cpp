@@ -9,6 +9,8 @@
 #include <stopeight-clibs/grapher_gpx.h>
 #include <stopeight-clibs-matrix/Matrix2.h>
 
+using namespace stopeight::matrix;
+
 #undef NDEBUG
 #include <iostream>
 
