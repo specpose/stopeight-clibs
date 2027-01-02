@@ -9,6 +9,8 @@
 #include <stopeight-clibs-matrix/Matrix2.h>
 #include <stopeight-clibs/shared_types.h>
 
+using namespace stopeight::matrix;
+
 #include <pybind11/pybind11.h>
 
 #include <pybind11/native_enum.h>
@@ -64,9 +66,9 @@ PYBIND11_MODULE(matrix, m)
 
     //// enables append, insert, etc. but overwrites init constructors below
     //// not possible because it's numpy
-    //	bind_vector<Vectors<std::vector<sp::timecode<double>>>>(m,"Vectors", buffer_protocol())
-    class_<Vectors<std::vector<sp::timecode<double>>>>(m, "Vectors", buffer_protocol())
-        .def(init<>())
+    //	bind_vector<Vectors<sp::timecode<double>>>(m,"Vectors", buffer_protocol())
+    class_<Vectors<sp::timecode<double>>>(m, "Vectors", buffer_protocol())
+        //.def(init<>())
         .def(init([](array_t<sp::timecode<double>, array::c_style> buffer) {
             auto info = buffer.request();
             // There is an existing bug in NumPy (as of v1.11): trailing bytes are
@@ -86,35 +88,35 @@ PYBIND11_MODULE(matrix, m)
             size_t size = info.shape[0];
             if (info.strides[0] != sizeof(sp::timecode<double>))
                 throw std::runtime_error("Incompatible format: Incompatible step size");
-            auto data = static_cast<sp::timecode<double>*>(info.ptr);
-            auto vector = new Vectors<std::vector<sp::timecode<double>>>(data, data + info.shape[0]);
+            const auto data = static_cast<sp::timecode<double>*>(info.ptr);
+            auto vector = new Vectors<sp::timecode<double>>(data, info.shape[0]);
             return vector;
         }))
-        .def_buffer([](Vectors<std::vector<sp::timecode<double>>>& vectors) -> buffer_info {
+        .def_buffer([](Vectors<sp::timecode<double>>& vectors) -> buffer_info {
             return buffer_info(
-                vectors.data(),
+                &vectors[0],
                 sizeof(sp::timecode<double>),
                 format_descriptor<sp::timecode<double>>::format(),
                 1,
                 { size_t(vectors.size()) },
                 { sizeof(sp::timecode<double>) });
         })
-        .def("ptr", [](Vectors<std::vector<sp::timecode<double>>>& vecs) {
-            std::cout << vecs.data();
+        .def("ptr", [](Vectors<sp::timecode<double>>& vecs) {
+            std::cout << &vecs[0];
         })
-        .def("apply", &Vectors<std::vector<sp::timecode<double>>>::apply)
-        .def("__array__", [](Vectors<std::vector<sp::timecode<double>>>& vecs) -> array_t<sp::timecode<double>, array::c_style> { return cast(vecs); })
-        .def("__iter__", [](Vectors<std::vector<sp::timecode<double>>>& v) { return make_iterator(v.begin(), v.end()); }, keep_alive<0, 1>())
-        .def("__len__", [](const Vectors<std::vector<sp::timecode<double>>>& v) { return v.size(); });
+        .def("apply", static_cast<void (Vectors<sp::timecode<double>>::*)(const Stack2d<double>& stack)>(&Vectors<sp::timecode<double>>::apply), arg("stack").none(false) )
+        .def("__array__", [](Vectors<sp::timecode<double>>& vecs) -> array_t<sp::timecode<double>, array::c_style> { return cast(vecs); })
+        //.def("__iter__", [](Vectors<sp::timecode<double>>& v) { return make_iterator(v.begin(), v.end()); }, keep_alive<0, 1>())
+        .def("__len__", [](Vectors<sp::timecode<double>>& v) { return v.size(); });
     m.def("ptr", [](array_t<sp::timecode<double>, array::c_style> buffer) {
         auto info = buffer.request();
         std::cout << info.ptr;
     });
 
-    class_<Stack2d<std::vector<sp::timecode<double>>>>(m, "Stack")
+    class_<Stack2d<double>>(m, "Stack")
         .def(init<>())
-        .def("identity", &Stack2d<std::vector<sp::timecode<double>>>::identity)
-        .def("scale", &Stack2d<std::vector<sp::timecode<double>>>::scale)
-        .def("rotate", &Stack2d<std::vector<sp::timecode<double>>>::rotate)
-        .def("translate", &Stack2d<std::vector<sp::timecode<double>>>::translate);
+        .def("identity", &Stack2d<double>::identity)
+        .def("scale", &Stack2d<double>::scale)
+        .def("rotate", &Stack2d<double>::rotate)
+        .def("translate", &Stack2d<double>::translate);
 }

@@ -7,7 +7,7 @@
 #endif
 
 #include <stopeight-clibs/grapher_gpx.h>
-#include <stopeight-clibs-matrix/Matrix.h>
+#include <stopeight-clibs-matrix/Matrix2.h>
 
 #undef NDEBUG
 #include <iostream>
