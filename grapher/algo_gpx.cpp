@@ -262,8 +262,8 @@ std::vector<sp::timecode<T>> __differences_To_VG<T>::operator()(std::vector<T>& 
     // std::vector<std::pair< typename std::vector<sp::timecode<T>>::iterator, typename std::vector<sp::timecode<T>>::iterator >> vectors_sliced;
     auto func = _fixpoints(_fixPoint_indices);
     func(std::begin(vectors), std::end(vectors));
-    grapher::_sum_blocks2<T> blocks(_samplesPerVector);
-    auto output = blocks(std::begin(vectors), std::end(vectors));
+    //grapher::_sum_blocks2<T> blocks(_samplesPerVector);
+    //auto output = blocks(std::begin(vectors), std::end(vectors));
     _append(std::begin(vectors), std::end(vectors), std::begin(vectors));
     return vectors;
 }
