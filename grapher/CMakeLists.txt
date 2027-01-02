@@ -6,13 +6,11 @@ project(stopeight-clibs-grapher)
 aux_source_directory(. SRC_LIST)
 set(${PROJECT_NAME}_sources
     containers.cpp
-    algo.cpp
-    grapher.cpp
-#    mean.cpp
+    algo_gpx.cpp
+    grapher_gpx.cpp
     main.cpp
 )
 
-#add_executable(${PROJECT_NAME} ${${PROJECT_NAME}_sources})
 set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS TRUE)
 add_library(${PROJECT_NAME} SHARED ${${PROJECT_NAME}_sources})
 

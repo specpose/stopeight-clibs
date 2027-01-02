@@ -6,7 +6,7 @@
 #define VERSION "0"
 #endif
 
-#include <stopeight-clibs/grapher.h>
+#include <stopeight-clibs/grapher_gpx.h>
 #include <stopeight-clibs-matrix/Matrix.h>
 
 #undef NDEBUG
@@ -55,7 +55,7 @@ PYBIND11_MODULE(grapher, m)
     //},arg("samplesPerVector")=1,arg("unitaryLength")=1.0,arg("relative")=false,arg("average")=0.0,arg("averageScale")=1.0)
         ;*/
     m.def("create_vector_graph", [](std::vector<double>& vec, int samplesPerVector, double unitaryLength, bool relative, double average, double averageScale) -> array_t<sp::timecode<double>, array::c_style> {
-        auto op = speczilla::VectorGraph<double>(&vec, vec.size(), samplesPerVector, unitaryLength, relative, average, averageScale);
+        auto op = speczilla::VectorGraph2<double>(&vec, vec.size(), samplesPerVector, unitaryLength, relative, average, averageScale);
         Vectors<std::vector<sp::timecode<double>>> result = Vectors<std::vector<sp::timecode<double>>> { std::move(op()) };
         return cast(result); // is sp::result, not std::vector<timecode>
     },

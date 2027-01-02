@@ -1,15 +1,9 @@
 // Copyright (C) 2017 Fassio Blatter
 // GNU Lesser General Public License, version 2.1
 
-// #include <experimental/algorithm>//CYCLIC DEPENDENCY
-#include <stopeight-clibs/shared_types.h> //CYCLIC DEPENDENCY
-
+#include <stopeight-clibs/shared_types.h>
 #include "stopeight-clibs/algo_gpx.h"
 #include "containers.h"
-// #include "iterators.h"
-
-// double define
-// #include <experimental/execution_policy>
 
 #include <array>
 #include <algorithm>
